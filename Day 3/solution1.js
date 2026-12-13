@@ -7,7 +7,8 @@ import { getInput } from "../Utils.js";
     when a tree is found we can search for the other two trees directly below our found points at the same distance between the original points
     we do this for every tree found in the grid.
 
-    we can ignore iterating the final row as there are no squares possible for that row as the top of the square
+    we can ignore iterating the final row as there are no squares possible for that row as the top of the square, need to watch out for lengths / distances
+    that fall outside the range of the height of the grid
 */
 
 const countSquares = (trees) => {
@@ -34,6 +35,6 @@ const countSquares = (trees) => {
   return count;
 };
 
-const trees = getInput("./data.txt").map((l) => l.split(""));
+const trees = getInput("./sample.txt").map((l) => l.split(""));
 const answer = countSquares(trees);
 console.log(answer);
